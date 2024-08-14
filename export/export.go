@@ -1,6 +1,7 @@
 package export
 
 import (
+	"encoding/base64"
 	"encoding/xml"
 	"io"
 	"mime"
@@ -163,6 +164,8 @@ func handleMultipartMessage(fbbMsg *fbb.Message, body io.Reader, boundary string
 			return err
 		}
 
+		defer p.Close()
+
 		// check p.Header for Content-Disposition attachment with the name param
 		// if none, assume this is the body of the message
 		if p.Header.Get("Content-Disposition") == "" {
@@ -175,7 +178,7 @@ func handleMultipartMessage(fbbMsg *fbb.Message, body io.Reader, boundary string
 			continue
 		}
 
-		disp, params, err := mime.ParseMediaType(p.Header.Get("Content-Disposition"))
+		disp, _, err := mime.ParseMediaType(p.Header.Get("Content-Disposition"))
 		if err != nil {
 			return err
 		}
@@ -184,12 +187,21 @@ func handleMultipartMessage(fbbMsg *fbb.Message, body io.Reader, boundary string
 			continue
 		}
 
-		attachment, err := io.ReadAll(p)
+		// winlink exports base64 encoded attachments but Pat expects
+		// raw bytes
+		var partReader io.Reader = p
+
+		cte := p.Header.Get("Content-Transfer-Encoding")
+		if cte == "base64" {
+			partReader = base64.NewDecoder(base64.StdEncoding, p)
+		}
+
+		attachment, err := io.ReadAll(partReader)
 		if err != nil {
 			return err
 		}
 
-		fbbFile := fbb.NewFile(params["name"], attachment)
+		fbbFile := fbb.NewFile(p.FileName(), attachment)
 		fbbMsg.AddFile(fbbFile)
 	}
 
