@@ -19,6 +19,7 @@ func main() {
 	check(err)
 
 	msgs, err := ef.ToFBB()
+	check(err)
 
 	for _, msg := range msgs {
 		f, err := os.Create(msg.MID() + ".b2f")

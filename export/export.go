@@ -110,9 +110,17 @@ func (ef File) ToFBB() ([]*fbb.Message, error) {
 			return nil, err
 		}
 
-		// add to addresses
-		toAddrs := mailMsg.Header["To"]
-		fbbMsg.AddTo(toAddrs...)
+		// add To addresses
+		toHdrs := mailMsg.Header["To"]
+		for _, hdr := range toHdrs {
+			addrs := strings.Split(hdr, ",")
+			for _, addr := range addrs {
+				// remove any leading or trailing spaces and remove
+				// winlink.org suffix as the f2b format uses callsigns as shorthand
+				cleaned := strings.TrimSuffix(strings.TrimSpace(addr), "@winlink.org")
+				fbbMsg.AddTo(cleaned)
+			}
+		}
 
 		// add subject
 		fbbMsg.SetSubject(exportMsg.Subject)
@@ -220,7 +228,7 @@ func fillBodyAndAttachments(fbbMsg *fbb.Message, mailMsg *mail.Message) error {
 			return err
 		}
 	} else {
-		// assume body is just plaintext and set as the body
+		// assume body is just plaintext and set it
 		body, err := io.ReadAll(mailMsg.Body)
 		if err != nil {
 			return err

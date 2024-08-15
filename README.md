@@ -1,0 +1,15 @@
+# exp2pat
+
+exp2pat takes the xml file on stdin and writes out one b2f file for each message to the directory it's run from
+
+`$ cat express-export.xml | ./exp2pat`
+
+You can copy the resulting files to your Pat inbox directory and they'll show up
+
+## WARNING
+
+This is a work in progress and something I made because I wanted it. You can submit
+patches to the [mailing list](https://lists.sr.ht/~jboverfelt/public-inbox) and I'll
+most likely review them.
+
+You can also report issues to the mailing list.
