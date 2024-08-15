@@ -28,7 +28,7 @@ func main() {
 		err = msg.Write(f)
 		check(err)
 
-		f.Sync()
+		check(f.Sync())
 		f.Close()
 	}
 }

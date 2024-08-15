@@ -182,7 +182,11 @@ func handleMultipartMessage(fbbMsg *fbb.Message, body io.Reader, boundary string
 				return err
 			}
 
-			fbbMsg.SetBody(string(body))
+			err = fbbMsg.SetBody(string(body))
+			if err != nil {
+				return err
+			}
+
 			continue
 		}
 
@@ -234,7 +238,10 @@ func fillBodyAndAttachments(fbbMsg *fbb.Message, mailMsg *mail.Message) error {
 			return err
 		}
 
-		fbbMsg.SetBody(string(body))
+		err = fbbMsg.SetBody(string(body))
+		if err != nil {
+			return err
+		}
 	}
 
 	return nil
