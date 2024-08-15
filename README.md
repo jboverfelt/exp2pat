@@ -6,6 +6,10 @@ exp2pat takes the xml file on stdin and writes out one b2f file for each message
 
 You can copy the resulting files to your Pat inbox directory and they'll show up
 
+## Building
+
+Make sure Go is installed on your machine, clone this repo, and run "go build"
+
 ## WARNING
 
 This is a work in progress and something I made because I wanted it. You can submit
