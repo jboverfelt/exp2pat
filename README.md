@@ -1,4 +1,4 @@
-# exp2pat
+# exp2pat [![builds.sr.ht status](https://builds.sr.ht/~jboverfelt/exp2pat.svg)](https://builds.sr.ht/~jboverfelt/exp2pat?)
 
 exp2pat takes the xml file on stdin and writes out one b2f file for each message to the directory it's run from
 
