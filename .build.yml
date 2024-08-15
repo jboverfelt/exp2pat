@@ -1,0 +1,13 @@
+image: alpine/edge
+packages:
+  - go
+  - golangci-lint
+sources:
+  - https://git.sr.ht/~jboverfelt/exp2pat
+tasks:
+  - build: |
+      cd exp2pat
+      go build
+  - lint: |
+      cd exp2pat
+      golangci-lint run
