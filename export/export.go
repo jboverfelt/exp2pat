@@ -17,9 +17,9 @@ const ParametersTimeFormat = "20060102150405"
 const MessageTimeFormat = "2006/01/02 15:04"
 
 type File struct {
-	XMLName          xml.Name         `xml:"Winlink_Express_message_export"`
-	ExportParameters ExportParameters `xml:"export_parameters"`
-	MessageList      []Message        `xml:"message_list>message"`
+	XMLName     xml.Name   `xml:"Winlink_Express_message_export"`
+	Parameters  Parameters `xml:"export_parameters"`
+	MessageList []Message  `xml:"message_list>message"`
 }
 
 type ParametersTime time.Time
@@ -58,7 +58,7 @@ func (m MessageTime) MarshalText() ([]byte, error) {
 	return []byte(t.Format(MessageTimeFormat)), nil
 }
 
-type ExportParameters struct {
+type Parameters struct {
 	FileVersion           string         `xml:"xml_file_version"`
 	WinlinkExpressVersion string         `xml:"winlink_express_version"`
 	Timestamp             ParametersTime `xml:"export_datetime_utc"`
