@@ -29,6 +29,7 @@ func main() {
 		check(err)
 
 		check(f.Sync())
-		f.Close()
+		err = f.Close()
+		check(err)
 	}
 }

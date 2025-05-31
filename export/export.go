@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"encoding/xml"
 	"io"
+	"iter"
 	"mime"
 	"mime/multipart"
 	"net/mail"
@@ -160,19 +161,33 @@ func newFBBMessage(msg Message) *fbb.Message {
 	return fbbMsg
 }
 
+func allParts(mr *multipart.Reader) iter.Seq2[*multipart.Part, error] {
+	return func(yield func(*multipart.Part, error) bool) {
+		for {
+			p, err := mr.NextPart()
+			if err == io.EOF {
+				return
+			}
+
+			cont := yield(p, err)
+
+			// per the implementation, this can
+			// never actually return an error
+			_ = p.Close()
+
+			if !cont {
+				return
+			}
+		}
+	}
+}
+
 func handleMultipartMessage(fbbMsg *fbb.Message, body io.Reader, boundary string) error {
 	mr := multipart.NewReader(body, boundary)
-	for {
-		p, err := mr.NextPart()
-		if err == io.EOF {
-			break
-		}
-
+	for p, err := range allParts(mr) {
 		if err != nil {
 			return err
 		}
-
-		defer p.Close()
 
 		// check p.Header for Content-Disposition attachment with the name param
 		// if none, assume this is the body of the message
