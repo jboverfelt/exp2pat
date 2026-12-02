@@ -1,4 +1,4 @@
-# exp2pat [![builds.sr.ht status](https://builds.sr.ht/~jboverfelt/exp2pat.svg)](https://builds.sr.ht/~jboverfelt/exp2pat?)
+# exp2pat [![CI](https://github.com/jboverfelt/exp2pat/actions/workflows/ci.yml/badge.svg)](https://github.com/jboverfelt/exp2pat/actions/workflows/ci.yml)
 
 exp2pat converts XML exports from Winlink Express to the b2f format that is sent over the air. This is also the format Pat uses to store mail in the inbox.
 
